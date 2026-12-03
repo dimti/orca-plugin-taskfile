@@ -2,6 +2,7 @@
 import {
   atom,
   Badge,
+  Box,
   Button,
   Callout,
   Card,
@@ -271,42 +272,47 @@ export default function Panel() {
   const groups = all === null ? [] : groupTasks(all, query)
 
   return (
-    <Stack gap="md">
-      {(all === null || all.length > 0) && (
-        <Input
-          label="Фильтр"
-          labelHidden
-          type="search"
-          value={query}
-          placeholder="Поиск по имени или описанию"
-          onChange={(value) => set(filter, value)}
-        />
-      )}
-      <Row justify="between" align="center">
-        <Row gap="xs" align="center">
-          <Heading level={2}>Taskfile</Heading>
-          {workspace !== null && <Badge tone="accent">{baseName(workspace)}</Badge>}
-          {busy && <Spinner label="Загрузка задач" labelHidden />}
-        </Row>
-        <Row gap="xs">
-          <IconButton
-            icon="file"
-            label="Показать Taskfile.yml"
-            onPress={() => void openFile()}
+    <Box direction="column" height="100%" gap="md">
+      {/* Шапка панели: поиск, заголовок и свернуть/развернуть не прокручиваются —
+          при длинном списке задач остаются на виду. */}
+      <Box direction="column" gap="md" shrink={false}>
+        {(all === null || all.length > 0) && (
+          <Input
+            label="Фильтр"
+            labelHidden
+            type="search"
+            value={query}
+            placeholder="Поиск по имени или описанию"
+            onChange={(value) => set(filter, value)}
           />
-          <IconButton icon="refresh" label="Обновить" disabled={busy} onPress={() => void refresh(true)} />
+        )}
+        <Row justify="between" align="center">
+          <Row gap="xs" align="center">
+            <Heading level={2}>Taskfile</Heading>
+            {workspace !== null && <Badge tone="accent">{baseName(workspace)}</Badge>}
+            {busy && <Spinner label="Загрузка задач" labelHidden />}
+          </Row>
+          <Row gap="xs">
+            <IconButton
+              icon="file"
+              label="Показать Taskfile.yml"
+              onPress={() => void openFile()}
+            />
+            <IconButton icon="refresh" label="Обновить" disabled={busy} onPress={() => void refresh(true)} />
+          </Row>
         </Row>
-      </Row>
-      {all !== null && all.length > 0 && (
-        <Row gap="xs">
-          <Button variant="ghost" size="sm" icon="collapse" onPress={() => setAllCollapsed(true)}>
-            Свернуть все
-          </Button>
-          <Button variant="ghost" size="sm" icon="expand" onPress={() => setAllCollapsed(false)}>
-            Развернуть все
-          </Button>
-        </Row>
-      )}
+        {all !== null && all.length > 0 && (
+          <Row gap="xs">
+            <Button variant="ghost" size="sm" icon="collapse" onPress={() => setAllCollapsed(true)}>
+              Свернуть все
+            </Button>
+            <Button variant="ghost" size="sm" icon="expand" onPress={() => setAllCollapsed(false)}>
+              Развернуть все
+            </Button>
+          </Row>
+        )}
+      </Box>
+      <Box direction="column" gap="md" grow scroll="y">
       {failure !== null && (
         <Callout tone="danger" title="Ошибка">
           {failure}
@@ -333,7 +339,7 @@ export default function Panel() {
                     disabled={active !== null}
                     onPress={() => void focusTerminal(entry.task)}
                   >
-                    Показать терминал
+                    Показать
                   </Button>
                   {entry.status === 'running' ? (
                     <Button
@@ -410,6 +416,7 @@ export default function Panel() {
         тот же терминал, статусы — в «Запусках». Поиск — первое поле: после Ctrl+Shift+P нажми
         Tab и печатай.
       </Text>
-    </Stack>
+      </Box>
+    </Box>
   )
 }

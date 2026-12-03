@@ -190,7 +190,7 @@ test('offers stop while a run is going and restart after it ends', async () => {
   })
 
   // While it runs: the terminal can be shown and the run stopped.
-  await view.press({ type: 'Button', text: 'Показать терминал' })
+  await view.press({ type: 'Button', text: 'Показать' })
   assert.deepEqual(focused, ['env:ssh'])
   await view.press({ type: 'Button', text: 'Остановить' })
   assert.deepEqual(stopped, ['env:ssh'])
