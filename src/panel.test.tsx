@@ -89,6 +89,10 @@ test('filters tasks across groups', async () => {
   assert.equal(view.find({ text: /env \(\d+\)/ }), null)
   assert.equal(view.find({ text: /Общие \(\d+\)/ }), null)
 
+  // The search belongs to the workspace, not to the plugin as a whole.
+  assert.equal(view.persisted.workspace['filter'], 'api')
+  assert.equal(view.persisted.plugin['filter'], undefined)
+
   assert.deepEqual(view.errors, [])
   await view.unmount()
 })

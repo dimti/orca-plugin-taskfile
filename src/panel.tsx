@@ -49,8 +49,8 @@ const loading = atom(false)
 const busyTask = atom<string | null>(null)
 /** Tasks that have been run this panel, newest first: one card each, parallel runs are fine. */
 const states = atom<TaskState[]>([])
-/** Kept across panel runs. */
-const filter = atom('filter', '', { persist: 'plugin' })
+/** Kept per workspace: a filter in one project must not prefill the panel in another. */
+const filter = atom('filter', '', { persist: 'workspace' })
 /** false marks a collapsed group; groups are open unless the person collapsed them. */
 const collapsed = atom('collapsed', {} as Record<string, boolean>, { persist: 'plugin' })
 
